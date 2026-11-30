@@ -14,14 +14,14 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-11-26)
+## Status (2026-11-30)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 330 | 56 % |
-| PR open | 136 | 23 % |
+| Converted to `%openpgpverify` in rawhide | 334 | 56 % |
+| PR open | 132 | 22 % |
 | Retired, or signature check dropped | 7 | |
 | Still to do | 121 | 20 % |
 
@@ -29,22 +29,24 @@ Of the 121 still to do, 107 are blocked on the upstream key (a bug is filed
 for each: mostly DSA keys and SHA-1 self-signatures, a few expired keys), and 12 have a
 tested PR that is not opened yet.
 
-ELN: 108 of 164 converted, 26 PRs open, 25 blocked on the upstream key;
+ELN: 109 of 164 converted, 25 PRs open, 25 blocked on the upstream key;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-11-26.md) (all packages,
+Latest reports: [progress](reports/progress-2026-11-30.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-11-26.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-11-30.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
 
-- **Open PRs** (136): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
+- **Open PRs** (132): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
   approved but not merged; Yaakov Selkowitz is merging them as a proven
   packager. They are listed for a proven packager in
   [announce/provenpackager-2026-11-23.md](announce/provenpackager-2026-11-23.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 40 ELN packages were last built before their change (2026-11-26).
+  rawhide build; 26 ELN packages were last built before their change (2026-11-30);
+  libchewing and libxcrypt have a rawhide build, but their ELN builds segfault on
+  ppc64le (rustc, test binaries), unrelated to the change.
   plautrba (SELinux packages) and asn (libssh, resolv_wrapper) plan rebuilds
   in the week of 2026-11-23; waiting for those.
 - **Bugs** (107): follow up; when upstream publishes a fixed key, turn the bug
