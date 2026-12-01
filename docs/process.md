@@ -20,8 +20,9 @@ python3 scripts/sync_state.py data/inventory/inventory-$D.jsonl data/prs-$D.tsv 
 python3 scripts/eln_report.py data/inventory/inventory-$D.jsonl data/prs-$D.tsv reports/eln-$D.md
 ```
 
-Only the tarball of older snapshots is kept (the extracted specs take about
-220 MB). New bug comments are recorded with `scripts/bug_response.py`.
+Only the latest snapshot is kept; delete the older ones after the update
+(about 250 MB each with the extracted specs). The spec history is in dist-git,
+and the inventories in `data/inventory/` keep what each day's scan found. New bug comments are recorded with `scripts/bug_response.py`.
 
 ## Phases
 

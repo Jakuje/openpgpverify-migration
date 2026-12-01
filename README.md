@@ -114,6 +114,6 @@ docs/                    process and background
 reference/openpgpverify/ copy of the macro and wrapper script (from dist-git)
 data/state/              per-package state (JSONL); the source of truth
 data/inventory/          classifier output per snapshot
-data/snapshots/          daily spec tarballs; not in git
+data/snapshots/          latest spec snapshot only; not in git
 work/                    dist-git clones and test logs; not in git
 ```
