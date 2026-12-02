@@ -14,7 +14,7 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-01)
+## Status (2026-12-02)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
@@ -32,9 +32,9 @@ tested PR that is not opened yet.
 ELN: 113 of 164 converted, 21 PRs open, 25 blocked on the upstream key;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-12-01.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-02.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-01.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-02.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
@@ -46,7 +46,7 @@ with what changed since the previous report) and
   the stale ones in ELN packages in
   [announce/provenpackager-eln-2026-11-30.md](announce/provenpackager-eln-2026-11-30.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 29 ELN packages were last built before their change (2026-12-01);
+  rawhide build; 29 ELN packages were last built before their change (2026-12-02);
   dhcpcd and ldns were merged on 2026-11-30 but not built yet, and nettle's
   build failed in `fipshmac` on the builders (needs a resubmit);
   libchewing and libxcrypt have a rawhide build, but their ELN builds segfault on
@@ -65,6 +65,10 @@ with what changed since the previous report) and
   tarball, signed with the same key as git (SHA-1 self-signatures); filed as
   [rhbz#2583259](https://bugzilla.redhat.com/show_bug.cgi?id=2583259), next to
   git's rhbz#2569328.
+- **freeipa**: 4.13.7 (a CVE fix, 2026-12-01) went back to `%gpgverify`,
+  because its signing subkey had expired in the dist-git keyring. The key on
+  keys.openpgp.org has the expiry extended to 2028 and verifies; a keyring
+  refresh is proposed (`work/freeipa/refresh/`).
 - **crun**: the Packit sync of 1.31 (2026-11-12) replaced the spec with
   upstream's and undid [PR #159](https://src.fedoraproject.org/rpms/crun/pull-request/159);
   Yaakov Selkowitz re-applied it on 2026-11-24, but the next Packit sync
