@@ -14,14 +14,14 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-02)
+## Status (2026-12-03)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 339 | 57 % |
-| PR open | 127 | 21 % |
+| Converted to `%openpgpverify` in rawhide | 355 | 60 % |
+| PR open | 111 | 19 % |
 | Retired, or signature check dropped | 7 | |
 | Still to do | 121 | 20 % |
 
@@ -29,26 +29,27 @@ Of the 121 still to do, 107 are blocked on the upstream key (a bug is filed
 for each: mostly DSA keys and SHA-1 self-signatures, a few expired keys), and 12 have a
 tested PR that is not opened yet.
 
-ELN: 113 of 164 converted, 21 PRs open, 25 blocked on the upstream key;
+ELN: 129 of 164 converted, 5 PRs open, 25 blocked on the upstream key;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-12-02.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-03.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-02.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-03.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
 
-- **Open PRs** (127): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
+- **Open PRs** (111): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
   approved but not merged; Yaakov Selkowitz is merging them as a proven
   packager. They are listed for a proven packager in
   [announce/provenpackager-2026-11-23.md](announce/provenpackager-2026-11-23.md);
   the stale ones in ELN packages in
   [announce/provenpackager-eln-2026-11-30.md](announce/provenpackager-eln-2026-11-30.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 29 ELN packages were last built before their change (2026-12-02);
-  dhcpcd and ldns were merged on 2026-11-30 but not built yet, and nettle's
-  build failed in `fipshmac` on the builders (needs a resubmit);
+  rawhide build; 28 ELN packages were last built before their change (2026-12-03), not
+  counting the 16 PRs Yaakov Selkowitz merged and built on 2026-12-03 (nmstate's
+  build failed on a missing Rust crate); nettle's rawhide build still needs a
+  resubmit;
   libchewing and libxcrypt have a rawhide build, but their ELN builds segfault on
   ppc64le (rustc, test binaries), unrelated to the change.
   plautrba (SELinux packages) and asn (libssh, resolv_wrapper) plan rebuilds
