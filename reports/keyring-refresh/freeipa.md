@@ -1,6 +1,6 @@
 # Keyring refresh for freeipa
 
-**Status: proposed**
+**Status: superseded** by [the keys.openpgp.org copy](../keyring-upstream/freeipa.md) (2026-12-04)
 
 Failing call: `--keyring=/builddir/new/gpgkey-0E63D716D76AC080A4A33513F40800B6298EB963.asc --signature=/builddir/new/freeipa-4.13.7.tar.gz.asc --data=/builddir/new/freeipa-4.13.7.tar.gz`
 

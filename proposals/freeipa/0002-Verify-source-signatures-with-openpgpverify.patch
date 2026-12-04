@@ -1,7 +1,7 @@
-From da1974f0ceda5c43123d82183e94430f82371408 Mon Sep 17 00:00:00 2001
+From 14100f2bf432be3714c6a68f52603071f5b24ea7 Mon Sep 17 00:00:00 2001
 From: Jakub Jelen <jjelen@redhat.com>
-Date: Wed, 4 Nov 2026 10:49:19 +0100
-Subject: [PATCH] Verify source signatures with openpgpverify
+Date: Fri, 4 Dec 2026 15:47:20 +0100
+Subject: [PATCH 2/2] Verify source signatures with openpgpverify
 
 Replace the GnuPG-based %gpgverify with %openpgpverify, which uses
 Sequoia sqv and takes the same options, as part of the Fedora 45 Change
@@ -11,32 +11,31 @@ Release bumped with a changelog entry.
 
 Assisted-by: Claude Opus 5.5
 ---
- freeipa.spec | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ freeipa.spec | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/freeipa.spec b/freeipa.spec
-index 431a000..1fa7f19 100644
+index bd00130..fd97974 100644
 --- a/freeipa.spec
 +++ b/freeipa.spec
 @@ -211,7 +211,7 @@
  
  Name:           %{package_name}
  Version:        %{IPA_VERSION}
--Release:        4%{?rc_version:.%rc_version}%{?dist}
-+Release:        4%{?rc_version:.%rc_version}%{?dist}.1
+-Release:        2%{?rc_version:.%rc_version}%{?dist}
++Release:        2%{?rc_version:.%rc_version}%{?dist}.1
  Summary:        The Identity, Policy and Audit system
  
  License:        GPL-3.0-or-later
-@@ -272,7 +272,7 @@ BuildRequires:  jansson-devel
- %endif
+@@ -273,6 +273,7 @@ BuildRequires:  jansson-devel
  BuildRequires:  popt-devel
  BuildRequires:  gcc
--BuildRequires:  gnupg2
+ BuildRequires:  gnupg2
 +BuildRequires:  openpgpverify
  BuildRequires:  make
  BuildRequires:  pkgconfig
  BuildRequires:  pkgconf
-@@ -1082,7 +1082,7 @@ Custom SELinux policy module for Thales Luna HSMs
+@@ -1082,7 +1083,7 @@ Custom SELinux policy module for Thales Luna HSMs
  %prep
  # Verify release signature
  %if %{NON_DEVELOPER_BUILD}
@@ -45,16 +44,16 @@ index 431a000..1fa7f19 100644
  %endif
  
  %autosetup -n freeipa-%{TARBALL_IPA_VERSION}%{?rc_version} -N -p1
-@@ -1973,6 +1973,9 @@ fi
+@@ -1973,6 +1974,9 @@ fi
  %endif
  
  %changelog
-+* Wed Nov 04 2026 Jakub Jelen <jjelen@redhat.com> - 4.13.4-4.1
++* Fri Dec 04 2026 Jakub Jelen <jjelen@redhat.com> - 4.13.7-2.1
 +- Verify upstream source signatures with openpgpverify
 +
- * Mon Oct 26 2026 David Hanina <dhanina@redhat.com> - 4.13.4-4
- - Rebuild against Samba 4.25.1
- - Consolidate post-4.13.4 patches from ipa-4-13 branch upstream
+ * Fri Dec 04 2026 Jan Grulich <jgrulich@redhat.com> - 4.13.7-2
+ - Rebuild (Samba 4.25.2)
+ 
 -- 
-2.56.0
+2.56.1
 
