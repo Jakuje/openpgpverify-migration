@@ -71,11 +71,11 @@ with what changed since the previous report) and
   because its signing subkey had expired in the dist-git keyring. The key on
   keys.openpgp.org has the expiry extended to 2028 and verifies; a keyring
   refresh is proposed (`work/freeipa/refresh/`).
-- **libdnf**: the Packit sync of 0.77.0 (2026-12-03) replaced the spec with
-  upstream's, which builds from the GitHub archive tarball without a
-  signature check; the 0.77.0 release has no signed tarball (0.76.0 had one).
-  Needs upstream to sign the release again and keep the check in its spec,
-  as with crun.
+- **libdnf** (watch only): the Packit sync of 0.77.0 (2026-12-03) replaced
+  the spec with upstream's, which builds from the GitHub archive tarball
+  without a signature check; the 0.77.0 release has no signed tarball (0.76.0
+  had one), and upstream's spec never verified signatures. Not ours to fix;
+  the daily inventory scan shows it again if verification comes back.
 - **crun**: the Packit sync of 1.31 (2026-11-12) replaced the spec with
   upstream's and undid [PR #159](https://src.fedoraproject.org/rpms/crun/pull-request/159);
   Yaakov Selkowitz re-applied it on 2026-11-24, but the next Packit sync
