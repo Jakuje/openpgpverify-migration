@@ -2,7 +2,7 @@
 
 Generated from the Pagure API, a fetch of each PR against the current rawhide branch, and Koji. "Fast-forward" means rawhide has not changed since the PR was made, so what CI built is exactly what gets merged. A "response" is a comment by someone other than the PR author.
 
-## 1. ELN: merged, but not built (21)
+## 1. ELN: merged, but not built (21; 15 without the SELinux packages)
 
 The change is in rawhide dist-git, but the latest rawhide build is older, so ELN still has the old spec. A rawhide `fedpkg build` is all they need; ELN follows automatically.
 
@@ -40,11 +40,11 @@ Built in rawhide, not in ELN yet:
 - [apache-commons-net#7](https://src.fedoraproject.org/rpms/apache-commons-net/pull-request/7) (jonny, mkoncek, mizdebsk), opened 2026-11-24: fast-forward, no response
 - [e2fsprogs#12](https://src.fedoraproject.org/rpms/e2fsprogs/pull-request/12) (sandeen, kzak, preichl), opened 2026-11-24: fast-forward, no response
 - [nginx#26](https://src.fedoraproject.org/rpms/nginx/pull-request/26) (heffer, luhliarik, jorton), opened 2026-11-20: fast-forward, no response
-- [bzip2#10](https://src.fedoraproject.org/rpms/bzip2/pull-request/10) (jamartis, jchaloup), opened 2026-10-30: needs a rebase (spec conflict)
-- [httpd#55](https://src.fedoraproject.org/rpms/httpd/pull-request/55) (luhliarik, jorton), opened 2026-11-24: needs a rebase (only the Release line and changelog conflict)
+- [bzip2#10](https://src.fedoraproject.org/rpms/bzip2/pull-request/10) (jamartis, jchaloup), opened 2026-10-30: rebased, fast-forward, no response
+- [httpd#55](https://src.fedoraproject.org/rpms/httpd/pull-request/55) (luhliarik, jorton), opened 2026-11-24: rebased on 2026-12-07, fast-forward, no response
 - [gpgme#26](https://src.fedoraproject.org/rpms/gpgme/pull-request/26): mhlavink raised a concern about verifying GnuPG with Sequoia; under discussion; also conflicts with the 2.3.1 update
 
-## 3. Not in ELN: fast-forward, no response (90)
+## 3. Not in ELN: fast-forward, no response (91)
 
 | PR | Opened | Maintainers |
 |---|---|---|
@@ -138,6 +138,7 @@ Built in rawhide, not in ELN yet:
 | [ant-antunit#2](https://src.fedoraproject.org/rpms/ant-antunit/pull-request/2) | 2026-11-24 | didiksupriadi41, mizdebsk, orion |
 | [apache-commons-text#1](https://src.fedoraproject.org/rpms/apache-commons-text/pull-request/1) | 2026-11-24 | didiksupriadi41 |
 | [fedrq#4](https://src.fedoraproject.org/rpms/fedrq/pull-request/4) | 2026-11-24 | gotmax23 |
+| [wget2#24](https://src.fedoraproject.org/rpms/wget2/pull-request/24) | 2026-11-06 | ngompa, jonathanspw, mruprich |
 
 ## 4. Not in ELN: rawhide moved since
 
@@ -148,7 +149,6 @@ Built in rawhide, not in ELN yet:
 - [knot-resolver#8](https://src.fedoraproject.org/rpms/knot-resolver/pull-request/8) (jruzicka), opened 2026-11-04: needs a rebase (spec conflict)
 - [mat2#4](https://src.fedoraproject.org/rpms/mat2/pull-request/4) (infraw), opened 2026-11-05: needs a rebase (spec conflict)
 - [rabbitmq-server#18](https://src.fedoraproject.org/rpms/rabbitmq-server/pull-request/18) (peter, jeckersb, rjones), opened 2026-11-03: merges cleanly
-- [wget2#24](https://src.fedoraproject.org/rpms/wget2/pull-request/24) (ngompa, jonathanspw, mruprich), opened 2026-11-06: needs a rebase (spec conflict)
 
 ## Not for a proven packager
 
