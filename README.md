@@ -14,14 +14,14 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-04)
+## Status (2026-12-07)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 354 | 60 % |
-| PR open | 111 | 19 % |
+| Converted to `%openpgpverify` in rawhide | 360 | 61 % |
+| PR open | 105 | 18 % |
 | Retired, or signature check dropped | 8 | |
 | Still to do | 121 | 20 % |
 
@@ -32,25 +32,27 @@ tested PR that is not opened yet.
 ELN: 128 of 164 converted, 5 PRs open, 25 blocked on the upstream key;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-12-04.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-07.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-04.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-07.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
 
-- **Open PRs** (111): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
+- **Open PRs** (105): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
   approved but not merged; Yaakov Selkowitz is merging them as a proven
   packager. They are listed for a proven packager in
   [announce/provenpackager-2026-11-23.md](announce/provenpackager-2026-11-23.md);
   the stale ones in ELN packages in
-  [announce/provenpackager-eln-2026-11-30.md](announce/provenpackager-eln-2026-11-30.md).
+  [announce/provenpackager-eln-2026-11-30.md](announce/provenpackager-eln-2026-11-30.md);
+  an updated list, with the ELN packages that only need a rawhide build, in
+  [announce/provenpackager-2026-12-07.md](announce/provenpackager-2026-12-07.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 24 ELN packages were last built before their change (2026-12-04),
-  not counting samba and wayland (rebuilt by Yaakov Selkowitz on 2026-12-03, not
-  in rawhide yet) and nmstate (its build failed on a missing Rust crate);
-  14 of the 16 PRs Yaakov merged on 2026-12-03 are in ELN already. nettle's
-  rawhide build still needs a resubmit;
+  rawhide build; 24 ELN packages were last built before their change (2026-12-07),
+  21 of them because the merged change was never built in rawhide (nmstate's
+  build fails on a missing Rust crate); libidn2 was rebuilt in rawhide on
+  2026-12-06 with the same release as the older ELN build. nettle's rawhide
+  build still needs a resubmit;
   libchewing and libxcrypt have a rawhide build, but their ELN builds segfault on
   ppc64le (rustc, test binaries), unrelated to the change.
   plautrba (SELinux packages) and asn (libssh, resolv_wrapper) plan rebuilds
@@ -68,9 +70,10 @@ with what changed since the previous report) and
   [rhbz#2583259](https://bugzilla.redhat.com/show_bug.cgi?id=2583259), next to
   git's rhbz#2569328.
 - **freeipa**: 4.13.7 (a CVE fix, 2026-12-01) went back to `%gpgverify`,
-  because its signing subkey had expired in the dist-git keyring. The key on
-  keys.openpgp.org has the expiry extended to 2028 and verifies; a keyring
-  refresh is proposed (`work/freeipa/refresh/`).
+  because its signing subkey had expired in the dist-git keyring. The keyring
+  was refreshed from keys.openpgp.org (upstream's documented source) and the
+  change redone in [PR #43](https://src.fedoraproject.org/rpms/freeipa/pull-request/43),
+  merged on 2026-12-07; not built yet.
 - **libdnf** (watch only): the Packit sync of 0.77.0 (2026-12-03) replaced
   the spec with upstream's, which builds from the GitHub archive tarball
   without a signature check; the 0.77.0 release has no signed tarball (0.76.0
