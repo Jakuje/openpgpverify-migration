@@ -14,32 +14,32 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-07)
+## Status (2026-12-08)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 360 | 61 % |
-| PR open | 105 | 18 % |
+| Converted to `%openpgpverify` in rawhide | 363 | 61 % |
+| PR open | 103 | 17 % |
 | Retired, or signature check dropped | 8 | |
-| Still to do | 121 | 20 % |
+| Still to do | 120 | 20 % |
 
-Of the 121 still to do, 107 are blocked on the upstream key (a bug is filed
+Of the 120 still to do, 107 are blocked on the upstream key (a bug is filed
 for each: mostly DSA keys and SHA-1 self-signatures, a few expired keys), and 12 have a
 tested PR that is not opened yet.
 
-ELN: 128 of 164 converted, 5 PRs open, 25 blocked on the upstream key;
+ELN: 129 of 164 converted, 4 PRs open, 25 blocked on the upstream key;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-12-07.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-08.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-07.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-08.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
 
-- **Open PRs** (105): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
+- **Open PRs** (103): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
   approved but not merged; Yaakov Selkowitz is merging them as a proven
   packager. They are listed for a proven packager in
   [announce/provenpackager-2026-11-23.md](announce/provenpackager-2026-11-23.md);
@@ -48,15 +48,16 @@ with what changed since the previous report) and
   an updated list, with the ELN packages that only need a rawhide build, in
   [announce/provenpackager-2026-12-07.md](announce/provenpackager-2026-12-07.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 24 ELN packages were last built before their change (2026-12-07),
-  21 of them because the merged change was never built in rawhide (nmstate's
-  build fails on a missing Rust crate); libidn2 was rebuilt in rawhide on
-  2026-12-06 with the same release as the older ELN build. nettle's rawhide
-  build still needs a resubmit;
+  rawhide build; 25 ELN packages were last built before their change (2026-12-08).
+  For 22 the merged change was never built in rawhide: the 6 SELinux packages
+  were built (3.12) on 2026-12-08 and are waiting to be tagged; the maintainers
+  of 13 were asked in their PRs on 2026-12-08; bzip2 (merged 2026-12-07) and
+  npth (converted by its maintainer) were not asked yet; nmstate's build fails
+  on a missing Rust crate. libidn2 was rebuilt in rawhide on 2026-12-06 with
+  the same release as the older ELN build. nettle's rawhide build still needs
+  a resubmit;
   libchewing and libxcrypt have a rawhide build, but their ELN builds segfault on
   ppc64le (rustc, test binaries), unrelated to the change.
-  plautrba (SELinux packages) and asn (libssh, resolv_wrapper) plan rebuilds
-  in the week of 2026-11-23; waiting for those.
 - **Bugs** (107): follow up; when upstream publishes a fixed key, turn the bug
   into a PR (`scripts/refresh_keys.py propose-upstream`). Responses are
   recorded with `scripts/bug_response.py`.
@@ -73,7 +74,7 @@ with what changed since the previous report) and
   because its signing subkey had expired in the dist-git keyring. The keyring
   was refreshed from keys.openpgp.org (upstream's documented source) and the
   change redone in [PR #43](https://src.fedoraproject.org/rpms/freeipa/pull-request/43),
-  merged on 2026-12-07; not built yet.
+  merged on 2026-12-07; not built yet (freeipa is not in ELN).
 - **libdnf** (watch only): the Packit sync of 0.77.0 (2026-12-03) replaced
   the spec with upstream's, which builds from the GitHub archive tarball
   without a signature check; the 0.77.0 release has no signed tarball (0.76.0
