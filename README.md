@@ -14,7 +14,7 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-08)
+## Status (2026-12-09)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
@@ -32,9 +32,9 @@ tested PR that is not opened yet.
 ELN: 129 of 164 converted, 4 PRs open, 25 blocked on the upstream key;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-12-08.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-09.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-08.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-09.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
@@ -48,19 +48,22 @@ with what changed since the previous report) and
   an updated list, with the ELN packages that only need a rawhide build, in
   [announce/provenpackager-2026-12-07.md](announce/provenpackager-2026-12-07.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 25 ELN packages were last built before their change (2026-12-08).
-  For 22 the merged change was never built in rawhide: the 6 SELinux packages
-  were built (3.12) on 2026-12-08 and are waiting to be tagged; the maintainers
-  of 13 were asked in their PRs on 2026-12-08; bzip2 (merged 2026-12-07) and
-  npth (converted by its maintainer) were not asked yet; nmstate's build fails
-  on a missing Rust crate. libidn2 was rebuilt in rawhide on 2026-12-06 with
-  the same release as the older ELN build. nettle's rawhide build still needs
-  a resubmit;
+  rawhide build; 15 ELN packages were last built before their change (2026-12-09).
+  For 12 the merged change was never built in rawhide: the 6 SELinux packages
+  were built (3.12) on 2026-12-08, but their side-tag update
+  (FEDORA-2026-715d3968d1) is held by failing tier0 tests; the maintainers of
+  ethtool, llvm22, man-db, ncurses and tpm2-openssl were asked in their PRs on
+  2026-12-08; nmstate's build fails on a missing Rust crate. libidn2 was
+  rebuilt in rawhide on 2026-12-06 with the same release as the older ELN
+  build. nettle's rawhide build still needs a resubmit;
   libchewing and libxcrypt have a rawhide build, but their ELN builds segfault on
   ppc64le (rustc, test binaries), unrelated to the change.
 - **Bugs** (107): follow up; when upstream publishes a fixed key, turn the bug
   into a PR (`scripts/refresh_keys.py propose-upstream`). Responses are
-  recorded with `scripts/bug_response.py`.
+  recorded with `scripts/bug_response.py`. On 2026-12-09: rnp was converted
+  by its maintainer; openconnect's 9.21 was re-signed upstream and verifies
+  with the keys.openpgp.org copy of the key (keyring update
+  [proposed](reports/keyring-upstream/openconnect.md), awaiting review).
 - **Prepared, not opened** (11): python-oslo-config (waits for its PR #11),
   and 10 that fail to build in rawhide even without the change. The 8 keyring
   updates (Apache `KEYS` converted by GnuPG to drop the v3 keys sqv cannot
