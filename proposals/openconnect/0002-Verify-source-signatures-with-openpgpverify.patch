@@ -1,0 +1,59 @@
+From 10646d59e94ef0145912d0b5fe32ad167792d3b1 Mon Sep 17 00:00:00 2001
+From: Jakub Jelen <jjelen@redhat.com>
+Date: Thu, 10 Dec 2026 18:52:23 +0100
+Subject: [PATCH 2/2] Verify source signatures with openpgpverify
+
+Replace the GnuPG-based %gpgverify with %openpgpverify, which uses
+Sequoia sqv and takes the same options, as part of the Fedora 45 Change
+https://fedoraproject.org/wiki/Changes/Sequoia_openpgpverify
+
+Release bumped with a changelog entry.
+
+Assisted-by: Claude Opus 5.5
+---
+ openconnect.spec | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/openconnect.spec b/openconnect.spec
+index e07fcab..aa852ee 100644
+--- a/openconnect.spec
++++ b/openconnect.spec
+@@ -11,7 +11,7 @@
+ 
+ Name:       openconnect
+ Version:    9.21
+-Release:    3%{?dist}
++Release:    4%{?dist}
+ Summary:    Open multi-protocol SSL VPN client
+ License:    LGPL-2.1-or-later
+ URL:        https://www.infradead.org/%{name}/
+@@ -26,6 +26,7 @@ BuildRequires:  autoconf
+ BuildRequires:  automake
+ BuildRequires:  gettext
+ BuildRequires:  gnupg2
++BuildRequires:  openpgpverify
+ BuildRequires:  krb5-devel
+ BuildRequires:  libgcrypt-devel
+ BuildRequires:  libtool
+@@ -74,7 +75,7 @@ OpenConnect VPN client, to be used by GUI authentication dialogs for
+ NetworkManager etc.
+ 
+ %prep
+-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
++%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+ %autosetup -p1
+ 
+ %build
+@@ -120,6 +121,9 @@ make VERBOSE=1 check
+ %{_libdir}/pkgconfig/%{name}.pc
+ 
+ %changelog
++* Thu Dec 10 2026 Jakub Jelen <jjelen@redhat.com> - 9.21-4
++- Verify upstream source signatures with openpgpverify
++
+ * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 9.21-3
+ - Rebuilt for libxml-2.5.4
+ 
+-- 
+2.56.1
+
