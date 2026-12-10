@@ -1,6 +1,6 @@
 # Keyring update from upstream for openconnect
 
-**Status: proposed**
+**Status: approved** (jjelen, 2026-12-09)
 
 Failing call: `--keyring=/builddir/new/gpgkey-BE07D9FD54809AB2C4B0FF5F63762CDA67E2F359.asc --signature=/builddir/new/openconnect-9.21.tar.gz.asc --data=/builddir/new/openconnect-9.21.tar.gz`
 
