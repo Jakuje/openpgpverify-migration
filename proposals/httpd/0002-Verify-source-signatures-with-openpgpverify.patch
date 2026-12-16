@@ -1,4 +1,4 @@
-From a99d56e72bef377213cefe31bc34e615d4e91bd1 Mon Sep 17 00:00:00 2001
+From dbe668d8d91934ce140bd56b2b8eabada91351f0 Mon Sep 17 00:00:00 2001
 From: Jakub Jelen <jjelen@redhat.com>
 Date: Tue, 24 Nov 2026 13:18:47 +0100
 Subject: [PATCH 2/2] Verify source signatures with openpgpverify
@@ -11,32 +11,33 @@ Release bumped with a changelog entry.
 
 Assisted-by: Claude Opus 5.5
 ---
- httpd.spec | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ httpd.spec | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/httpd.spec b/httpd.spec
-index 9cf6845..484f10d 100644
+index 9b4dede..7bd1b92 100644
 --- a/httpd.spec
 +++ b/httpd.spec
 @@ -30,7 +30,7 @@
  Summary: Apache HTTP Server
  Name: httpd
- Version: 2.4.71
+ Version: 2.4.72
 -Release: 1%{?dist}
 +Release: 2%{?dist}
  URL: https://httpd.apache.org/
  Source0: https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
  Source1: https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
-@@ -133,6 +133,7 @@ BuildRequires: pcre-devel > 5.0
+@@ -136,7 +136,7 @@ BuildRequires: pcre-devel > 5.0
+ %if %{with libmagic}
  BuildRequires: file-devel
  %endif
- BuildRequires: gnupg2
+-BuildRequires: gnupg2
 +BuildRequires: openpgpverify
  Requires: system-logos(httpd-logo-ng)
  Provides: webserver
  Requires: httpd-core = 0:%{version}-%{release}
-@@ -266,7 +267,7 @@ The mod_lua module allows the server to be extended with scripts
- written in the Lua programming language.
+@@ -293,7 +293,7 @@ certificate provisioning.  Certificates will be configured for managed
+ domains and their virtual hosts automatically, including at renewal.
  
  %prep
 -%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
@@ -44,15 +45,15 @@ index 9cf6845..484f10d 100644
  %autosetup -p1 -S gendiff
  
  # Patch in the vendor string
-@@ -874,6 +875,9 @@ exit $rv
+@@ -919,6 +919,9 @@ exit $rv
  %{_rpmconfigdir}/macros.d/macros.httpd
  
  %changelog
-+* Tue Nov 24 2026 Jakub Jelen <jjelen@redhat.com> - 2.4.71-2
++* Wed Dec 16 2026 Jakub Jelen <jjelen@redhat.com> - 2.4.72-2
 +- Verify upstream source signatures with openpgpverify
 +
- * Wed Nov 11 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.71-1
- - new version 2.4.71
+ * Wed Dec 16 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.72-1
+ - new version 2.4.72
  
 -- 
 2.56.1

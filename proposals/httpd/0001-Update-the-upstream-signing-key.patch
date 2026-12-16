@@ -1,4 +1,4 @@
-From 688b21a376d69a9b254f5b580c089d4883e2728e Mon Sep 17 00:00:00 2001
+From 6992a68d878fd0b877f13f22b4f25ba1c7ebc630 Mon Sep 17 00:00:00 2001
 From: Jakub Jelen <jjelen@redhat.com>
 Date: Tue, 24 Nov 2026 13:18:47 +0100
 Subject: [PATCH 1/2] Update the upstream signing key
@@ -27,7 +27,7 @@ Assisted-by: Claude Opus 5.5
  create mode 100644 KEYS.pgp
 
 diff --git a/.gitignore b/.gitignore
-index 2500f10..9b12744 100644
+index 425cb68..bba0e71 100644
 --- a/.gitignore
 +++ b/.gitignore
 @@ -36,7 +36,6 @@ x86_64
@@ -5178,7 +5178,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/httpd.spec b/httpd.spec
-index 97c674c..9cf6845 100644
+index 7e29546..9b4dede 100644
 --- a/httpd.spec
 +++ b/httpd.spec
 @@ -34,9 +34,12 @@ Release: 1%{?dist}
@@ -5197,14 +5197,13 @@ index 97c674c..9cf6845 100644
  Source4: instance.conf
  Source5: httpd-ssl-pass-dialog
 diff --git a/sources b/sources
-index 009e824..ae04001 100644
+index df5df4b..35e2209 100644
 --- a/sources
 +++ b/sources
 @@ -1,3 +1,2 @@
- SHA512 (httpd-2.4.71.tar.bz2) = b0eca2692e7672226e9b80e21ad64d7eda48bd5f3a1b774e3719baaa8a38e618e0ba5a9ea4fd077db306699d6b77d4b122a1f5fdc330a105d29ce6fc96ed167e
- SHA512 (httpd-2.4.71.tar.bz2.asc) = 423b00e2a35edff4bbc2e95b9e4d7320047a592eff11c14e142d70b8f525e0b18720fdc9bd514000c993b87171e101c7d5287687ccdd81fe4134de34a219be88
+ SHA512 (httpd-2.4.72.tar.bz2) = c5f9e8b7e6c3c7ea79125ded7c6b45398fa55193d417266be71dbf5309622a6198e3412e4d83c3a2a72b474bf4e16b4e29fa7e9753406bde845873a45f0502a7
+ SHA512 (httpd-2.4.72.tar.bz2.asc) = 7ba52b1886b25fd02501c344a4a8b339146fe896662ee61442b1133326d8c1021df5d48d0f4cf6ca54b969633dc892f61818cc4179a62f0659115243e0e75ae1
 -SHA512 (KEYS) = 88c848b7ab9e4915d6625dcad3e8328673b0448f2ce76f2c44eecc612cf6afbce3287a4ee7219a44c6fcc61d5ecb2a1a8545456a4a16b90400263d7249cbf192
 -- 
 2.56.1
-
 

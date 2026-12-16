@@ -14,27 +14,27 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-15)
+## Status (2026-12-16)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 368 | 62 % |
+| Converted to `%openpgpverify` in rawhide | 367 | 62 % |
 | PR open | 101 | 17 % |
 | Retired, or signature check dropped | 8 | |
-| Still to do | 117 | 20 % |
+| Still to do | 118 | 20 % |
 
-Of the 117 still to do, 103 are blocked on the upstream key (a bug is filed
+Of the 118 still to do, 103 are blocked on the upstream key (a bug is filed
 for each: mostly DSA keys and SHA-1 self-signatures, a few expired keys), and 12 have a
 tested PR that is not opened yet.
 
 ELN: 129 of 164 converted, 4 PRs open, 25 blocked on the upstream key;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-12-15.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-16.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-15.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-16.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
@@ -48,11 +48,10 @@ with what changed since the previous report) and
   an updated list, with the ELN packages that only need a rawhide build, in
   [announce/provenpackager-2026-12-07.md](announce/provenpackager-2026-12-07.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 15 ELN packages were last built before their change (2026-12-15).
+  rawhide build; 15 ELN packages were last built before their change (2026-12-16).
   For 11 the merged change was never built in rawhide: the 6 SELinux packages
-  were built (3.12) on 2026-12-08, but their update failed gating and was
-  unpushed on 2026-12-15; plautrba is fixing the tests and the coming 3.12.1
-  builds will carry the change; the maintainers of
+  were built (3.12.1, with the change) on 2026-12-16 and wait for their
+  update to pass gating; the maintainers of
   ethtool, llvm22, man-db, ncurses and tpm2-openssl were asked in their PRs on
   2026-12-08; nmstate was built in rawhide on 2026-12-12, but its ELN build fails in
   `%prep` on a Cargo.toml patch, after the signature check passed. libidn2 was
@@ -73,6 +72,10 @@ with what changed since the previous report) and
   updates (Apache `KEYS` converted by GnuPG to drop the v3 keys sqv cannot
   read; the signer's key from keyservers for e2fsprogs, gnucobol, libextractor
   and tor) and fedrq went out as PRs on 2026-11-24.
+- **webkitgtk**: converted in PR #19, but the 2.54.5 update (2026-12-15)
+  went back to `%gpgverify`: releases are signed alternately by two
+  developers, and 2.54.5 by Adrián Pérez de Castro's DSA-1024 key, which sqv
+  rejects. Bug text in [proposals/webkitgtk/BUG.md](proposals/webkitgtk/BUG.md).
 - **cgit**: its own key is fixed, but it also verifies the bundled git
   tarball, signed with the same key as git (SHA-1 self-signatures); filed as
   [rhbz#2583259](https://bugzilla.redhat.com/show_bug.cgi?id=2583259), next to
