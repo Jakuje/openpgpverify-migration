@@ -75,7 +75,8 @@ with what changed since the previous report) and
 - **webkitgtk**: converted in PR #19, but the 2.54.5 update (2026-12-15)
   went back to `%gpgverify`: releases are signed alternately by two
   developers, and 2.54.5 by Adrián Pérez de Castro's DSA-1024 key, which sqv
-  rejects. Bug text in [proposals/webkitgtk/BUG.md](proposals/webkitgtk/BUG.md).
+  rejects. Waiting a while for the maintainer to raise it; our bug text, if
+  needed, is in [proposals/webkitgtk/BUG.md](proposals/webkitgtk/BUG.md).
 - **cgit**: its own key is fixed, but it also verifies the bundled git
   tarball, signed with the same key as git (SHA-1 self-signatures); filed as
   [rhbz#2583259](https://bugzilla.redhat.com/show_bug.cgi?id=2583259), next to
