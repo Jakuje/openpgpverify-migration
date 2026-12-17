@@ -14,32 +14,32 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-16)
+## Status (2026-12-17)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 367 | 62 % |
-| PR open | 101 | 17 % |
-| Retired, or signature check dropped | 8 | |
+| Converted to `%openpgpverify` in rawhide | 368 | 62 % |
+| PR open | 99 | 17 % |
+| Retired, or signature check dropped | 9 | |
 | Still to do | 118 | 20 % |
 
 Of the 118 still to do, 103 are blocked on the upstream key (a bug is filed
 for each: mostly DSA keys and SHA-1 self-signatures, a few expired keys), and 12 have a
 tested PR that is not opened yet.
 
-ELN: 129 of 164 converted, 4 PRs open, 25 blocked on the upstream key;
+ELN: 129 of 164 converted, 3 PRs open, 25 blocked on the upstream key, 6 dropped;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-12-16.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-17.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-16.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-17.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
 
-- **Open PRs** (101): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
+- **Open PRs** (99): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
   approved but not merged; Yaakov Selkowitz is merging them as a proven
   packager. They are listed for a proven packager in
   [announce/provenpackager-2026-11-23.md](announce/provenpackager-2026-11-23.md);
@@ -48,12 +48,10 @@ with what changed since the previous report) and
   an updated list, with the ELN packages that only need a rawhide build, in
   [announce/provenpackager-2026-12-07.md](announce/provenpackager-2026-12-07.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 15 ELN packages were last built before their change (2026-12-16).
-  For 11 the merged change was never built in rawhide: the 6 SELinux packages
-  were built (3.12.1, with the change) on 2026-12-16 and wait for their
-  update to pass gating; the maintainers of
+  rawhide build; 9 ELN packages were last built before their change (2026-12-17).
+  For 5 the merged change was never built in rawhide: the maintainers of
   ethtool, llvm22, man-db, ncurses and tpm2-openssl were asked in their PRs on
-  2026-12-08; nmstate was built in rawhide on 2026-12-12, but its ELN build fails in
+  2026-12-08. nmstate was built in rawhide on 2026-12-12, but its ELN build fails in
   `%prep` on a Cargo.toml patch, after the signature check passed. libidn2 was
   rebuilt in rawhide on 2026-12-06 with the same release as the older ELN
   build. nettle's rawhide build still needs a resubmit;
@@ -91,6 +89,9 @@ with what changed since the previous report) and
   without a signature check; the 0.77.0 release has no signed tarball (0.76.0
   had one), and upstream's spec never verified signatures. Not ours to fix;
   the daily inventory scan shows it again if verification comes back.
+- **dnf** (watch only): like libdnf, the 4.25.0 update (2026-12-14) builds
+  from the GitHub archive tarball without a signature check; the 4.25.0
+  release has no signed tarball (4.24.0 had one).
 - **crun**: the Packit sync of 1.31 (2026-11-12) replaced the spec with
   upstream's and undid [PR #159](https://src.fedoraproject.org/rpms/crun/pull-request/159);
   Yaakov Selkowitz re-applied it on 2026-11-24, but the next Packit sync
