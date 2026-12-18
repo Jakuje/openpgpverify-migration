@@ -14,32 +14,32 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-17)
+## Status (2026-12-18)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 368 | 62 % |
-| PR open | 99 | 17 % |
+| Converted to `%openpgpverify` in rawhide | 371 | 62 % |
+| PR open | 97 | 16 % |
 | Retired, or signature check dropped | 9 | |
-| Still to do | 118 | 20 % |
+| Still to do | 117 | 20 % |
 
-Of the 118 still to do, 103 are blocked on the upstream key (a bug is filed
+Of the 117 still to do, 102 are blocked on the upstream key (a bug is filed
 for each: mostly DSA keys and SHA-1 self-signatures, a few expired keys), and 12 have a
 tested PR that is not opened yet.
 
-ELN: 129 of 164 converted, 3 PRs open, 25 blocked on the upstream key, 6 dropped;
+ELN: 131 of 164 converted, 1 PR open, 25 blocked on the upstream key, 6 dropped;
 sssd's change was merged upstream and comes with the next rebase.
 
-Latest reports: [progress](reports/progress-2026-12-17.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-18.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-17.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-18.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
 
-- **Open PRs** (99): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
+- **Open PRs** (97): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
   approved but not merged; Yaakov Selkowitz is merging them as a proven
   packager. They are listed for a proven packager in
   [announce/provenpackager-2026-11-23.md](announce/provenpackager-2026-11-23.md);
@@ -48,18 +48,19 @@ with what changed since the previous report) and
   an updated list, with the ELN packages that only need a rawhide build, in
   [announce/provenpackager-2026-12-07.md](announce/provenpackager-2026-12-07.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 9 ELN packages were last built before their change (2026-12-17).
-  For 5 the merged change was never built in rawhide: the maintainers of
-  ethtool, llvm22, man-db, ncurses and tpm2-openssl were asked in their PRs on
-  2026-12-08. nmstate was built in rawhide on 2026-12-12, but its ELN build fails in
+  rawhide build; 8 ELN packages were last built before their change (2026-12-18).
+  Yaakov Selkowitz built ethtool, man-db and tpm2-openssl (now in ELN) and
+  ncurses (ELN sync pending) on 2026-12-17, and apache-commons-net after its
+  PR was merged; e2fsprogs (merged 2026-12-17) and llvm22 still need a rawhide
+  build. nmstate was built in rawhide on 2026-12-12, but its ELN build fails in
   `%prep` on a Cargo.toml patch, after the signature check passed. libidn2 was
   rebuilt in rawhide on 2026-12-06 with the same release as the older ELN
-  build. nettle's rawhide build still needs a resubmit;
-  libchewing and libxcrypt have a rawhide build, but their ELN builds segfault on
-  ppc64le (rustc, test binaries), unrelated to the change.
-- **Bugs** (103): follow up; when upstream publishes a fixed key, turn the bug
+  build. libchewing and libxcrypt have a rawhide build, but their ELN builds
+  segfault on ppc64le (rustc, test binaries), unrelated to the change.
+- **Bugs** (102): follow up; when upstream publishes a fixed key, turn the bug
   into a PR (`scripts/refresh_keys.py propose-upstream`). Responses are
-  recorded with `scripts/bug_response.py`. On 2026-12-09: rnp was converted
+  recorded with `scripts/bug_response.py`. On 2026-12-17 spamassassin was
+  converted by its maintainer with the 4.0.3 update. On 2026-12-09: rnp was converted
   by its maintainer; openconnect's 9.21 was re-signed upstream and verifies
   with the keys.openpgp.org copy of the key (keyring update
   [approved](reports/keyring-upstream/openconnect.md) on 2026-12-09, PR
