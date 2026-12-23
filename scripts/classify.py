@@ -87,6 +87,15 @@ def classify(name, text):
              autochangelog=bool(re.search(r'(?m)^%\{?\??autochangelog\b', text)),
              autorelease=bool(re.search(r'(?m)^Release:\s*%\{?\??autorelease', text)))
     br_conds = []
+    # Macros defined as %openpgpverify (e.g. sssd's %sigverify, with a
+    # %gpgverify fallback for older releases): calls through them count as
+    # %openpgpverify calls.
+    aliases = set()
+    for _, raw in logical_lines(body):
+        m = re.match(r'\s*%(?:global|define)\s+(\w+)\s+(.*)', raw)
+        if m and OPENPGPVERIFY.search(m.group(2).replace('%%', '%')):
+            aliases.add(m.group(1))
+    alias_call = re.compile(r'%%(\{\??)?(%s)\b' % '|'.join(map(re.escape, aliases))) if aliases else None
     for n, raw in logical_lines(body):
         line = raw.strip()
         if not line or line.startswith('#') or re.match(r'%dnl\b', line):
@@ -140,7 +149,7 @@ def classify(name, text):
 
         if section == 'prep' and SETUP.match(line):
             seen_setup = True
-        if OPENPGPVERIFY.search(line):
+        if OPENPGPVERIFY.search(line) or (alias_call and alias_call.search(line)):
             r['openpgpverify_calls'] += 1
         if GPGVERIFY.search(line):
             form = call_form(line)

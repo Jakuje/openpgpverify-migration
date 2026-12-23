@@ -14,32 +14,32 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-18)
+## Status (2026-12-23)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 371 | 62 % |
-| PR open | 97 | 16 % |
+| Converted to `%openpgpverify` in rawhide | 375 | 63 % |
+| PR open | 96 | 16 % |
 | Retired, or signature check dropped | 9 | |
-| Still to do | 117 | 20 % |
+| Still to do | 114 | 19 % |
 
-Of the 117 still to do, 102 are blocked on the upstream key (a bug is filed
-for each: mostly DSA keys and SHA-1 self-signatures, a few expired keys), and 12 have a
+Of the 114 still to do, 101 are blocked on the upstream key (a bug is filed
+for each: mostly DSA keys and SHA-1 self-signatures, a few expired keys), and 10 have a
 tested PR that is not opened yet.
 
-ELN: 131 of 164 converted, 1 PR open, 25 blocked on the upstream key, 6 dropped;
-sssd's change was merged upstream and comes with the next rebase.
+ELN: 133 of 164 converted, 1 PR open (gpgme), 24 blocked on the upstream key, 6 dropped;
+sssd came with upstream's change in the 2.14.0~beta3 rebase.
 
-Latest reports: [progress](reports/progress-2026-12-18.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-23.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-18.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-23.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
 
-- **Open PRs** (97): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
+- **Open PRs** (96): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
   approved but not merged; Yaakov Selkowitz is merging them as a proven
   packager. They are listed for a proven packager in
   [announce/provenpackager-2026-11-23.md](announce/provenpackager-2026-11-23.md);
@@ -48,26 +48,23 @@ with what changed since the previous report) and
   an updated list, with the ELN packages that only need a rawhide build, in
   [announce/provenpackager-2026-12-07.md](announce/provenpackager-2026-12-07.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 8 ELN packages were last built before their change (2026-12-18).
-  Yaakov Selkowitz built ethtool, man-db and tpm2-openssl (now in ELN) and
-  ncurses (ELN sync pending) on 2026-12-17, and apache-commons-net after its
-  PR was merged; e2fsprogs (merged 2026-12-17) and llvm22 still need a rawhide
-  build. nmstate was built in rawhide on 2026-12-12, but its ELN build fails in
-  `%prep` on a Cargo.toml patch, after the signature check passed. libidn2 was
-  rebuilt in rawhide on 2026-12-06 with the same release as the older ELN
-  build. libchewing and libxcrypt have a rawhide build, but their ELN builds
-  segfault on ppc64le (rustc, test binaries), unrelated to the change.
-- **Bugs** (102): follow up; when upstream publishes a fixed key, turn the bug
+  rawhide build; 3 ELN packages were last built before their change (2026-12-23).
+  llvm22's merged change was never built in rawhide. libidn2 was rebuilt in
+  rawhide on 2026-12-06 with the same release as the older ELN build, so the
+  eln161 rebuild (2026-12-21) still used the commit before the change; it
+  needs a release bump. libxcrypt's ELN build segfaults on ppc64le (test
+  binaries), unrelated to the change.
+- **Bugs** (101): follow up; when upstream publishes a fixed key, turn the bug
   into a PR (`scripts/refresh_keys.py propose-upstream`). Responses are
-  recorded with `scripts/bug_response.py`. On 2026-12-17 spamassassin was
+  recorded with `scripts/bug_response.py`. On 2026-12-22 dos2unix was
+  converted by its maintainer with upstream's new 2026 key. On 2026-12-17 spamassassin was
   converted by its maintainer with the 4.0.3 update. On 2026-12-09: rnp was converted
   by its maintainer; openconnect's 9.21 was re-signed upstream and verifies
   with the keys.openpgp.org copy of the key (keyring update
   [approved](reports/keyring-upstream/openconnect.md) on 2026-12-09, PR
   [#9](https://src.fedoraproject.org/rpms/openconnect/pull-request/9) opened
   on 2026-12-10).
-- **Prepared, not opened** (11): python-oslo-config (waits for its PR #11),
-  and 10 that fail to build in rawhide even without the change. The 8 keyring
+- **Prepared, not opened** (10): 10 that fail to build in rawhide even without the change. The 8 keyring
   updates (Apache `KEYS` converted by GnuPG to drop the v3 keys sqv cannot
   read; the signer's key from keyservers for e2fsprogs, gnucobol, libextractor
   and tor) and fedrq went out as PRs on 2026-11-24.
