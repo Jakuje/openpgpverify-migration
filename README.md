@@ -14,14 +14,14 @@ supports the current OpenPGP standard. ELN packages go first, so that
 Every change is scripted and tested in mock before a PR goes out; how is
 described in [docs/process.md](docs/process.md).
 
-## Status (2026-12-23)
+## Status (2026-12-29)
 
 On 2026-10-06, 594 packages verified sources with GnuPG.
 
 | | Packages | |
 |---|---|---|
-| Converted to `%openpgpverify` in rawhide | 375 | 63 % |
-| PR open | 96 | 16 % |
+| Converted to `%openpgpverify` in rawhide | 376 | 63 % |
+| PR open | 95 | 16 % |
 | Retired, or signature check dropped | 9 | |
 | Still to do | 114 | 19 % |
 
@@ -32,14 +32,14 @@ tested PR that is not opened yet.
 ELN: 133 of 164 converted, 1 PR open (gpgme), 24 blocked on the upstream key, 6 dropped;
 sssd came with upstream's change in the 2.14.0~beta3 rebase.
 
-Latest reports: [progress](reports/progress-2026-12-23.md) (all packages,
+Latest reports: [progress](reports/progress-2026-12-29.md) (all packages,
 with what changed since the previous report) and
-[ELN](reports/eln-2026-12-23.md) (per package). Patches and PR texts are in
+[ELN](reports/eln-2026-12-29.md) (per package). Patches and PR texts are in
 [proposals/](proposals/).
 
 ## Remaining work
 
-- **Open PRs** (96): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
+- **Open PRs** (95): as of 2026-11-23, 125 had had no response for 2.5+ weeks and 2 are
   approved but not merged; Yaakov Selkowitz is merging them as a proven
   packager. They are listed for a proven packager in
   [announce/provenpackager-2026-11-23.md](announce/provenpackager-2026-11-23.md);
@@ -48,7 +48,7 @@ with what changed since the previous report) and
   an updated list, with the ELN packages that only need a rawhide build, in
   [announce/provenpackager-2026-12-07.md](announce/provenpackager-2026-12-07.md).
 - **ELN builds**: a change merged in rawhide reaches ELN only with a new
-  rawhide build; 3 ELN packages were last built before their change (2026-12-23).
+  rawhide build; 3 ELN packages were last built before their change (2026-12-29).
   llvm22's merged change was never built in rawhide. libidn2 was rebuilt in
   rawhide on 2026-12-06 with the same release as the older ELN build, so the
   eln161 rebuild (2026-12-21) still used the commit before the change; it
